@@ -100,7 +100,7 @@ $$
 
 ## 5. FPGA Synthesis & Timing Results
 
-The highest-performing configuration (**Configuration 5: G-share with stall and forwarding**) was synthesized and verified on the **Terasic DE10-Standard** (`Cyclone V 5CSXFC6D6F31C6`) board.
+The highest-performing configuration (G-share with stall and forwarding**) was synthesized and verified on the **Terasic DE10-Standard** (`Cyclone V 5CSXFC6D6F31C6`) board.
 
 | Item | Result |
 | :--- | :--- |
