@@ -1,0 +1,20 @@
+# Simulation build artifacts
+sim/build/
+build/
+obj_dir/
+*.vcd
+*.vvp
+*.log
+
+# Large raw test file (keep .gz compressed copy instead)
+sw/tests/isa_test/isa_test.hex
+
+# Windows / WSL metadata
+*:Zone.Identifier
+.DS_Store
+
+# Quartus / FPGA temp files
+*.qws
+db/
+incremental_db/
+output_files/
