@@ -74,7 +74,6 @@ To quantify microarchitectural trade-offs, the design supports multiple configur
 ├── sw/                                     # Verification suites & bare-metal applications
 │   ├── apps/                               # FPGA demo apps (app_sum_to_n.s, app_bit_counter.s, app_calc.s)
 │   ├── common/                             # Shared C runtime & headers (mcu.h, custom_printf, io_test.h)
-│   ├── linker/                             # Linker script (link.ld)
 │   └── tests/                              # Regression test suites
 │       ├── isa_test/                       # RV32I ISA compliance test (isa_test.hex.gz)
 │       └── c_tests/                        # C peripheral & MCU tests (gpio, hex, reg, sw_led, timer, mcu_test)
