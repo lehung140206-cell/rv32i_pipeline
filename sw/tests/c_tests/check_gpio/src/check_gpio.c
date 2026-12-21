@@ -51,7 +51,7 @@ int main(void) {
     uint32_t seed = 0x6b8b4567u, bit;
 
     ee_printf("\n\nRV32I Core - Verification & Benchmark Suite\n");
-    ee_printf("Milestone 3 GPIO test\n");
+    ee_printf("RV32I Core GPIO test\n");
 
     section(1u, "Input pins");
     set_pins(0u, 0u, 0u);

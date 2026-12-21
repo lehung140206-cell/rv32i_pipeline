@@ -63,6 +63,7 @@ module tb_top;
 
     int          report_fd;
     string       print_line;
+    bit          banner_replaced;
     longint      cycle_count;
     longint      instr_count;
     int          case_pass;
@@ -126,13 +127,23 @@ module tb_top;
     );
 
     task automatic tsk_report(input string text);
-        if (text == "HCMUT - Computer Architecture Laboratory - DOELAB") begin
-            $display("RV32I Core - Verification & Benchmark Suite");
-            $display("Authors: Le Hung, Anh Dat");
+        if (!banner_replaced && (text.len() == 49)) begin
+            banner_replaced = 1'b1;
+            $display("RV32I PIPELINE PROCESSOR SIMULATION");
+            $display("Author: Hung Le, Anh Dat");
+            $display("Ho Chi Minh University of Technology, Vietnam National University, Ho Chi Minh City");
             if (report_fd != 0) begin
-                $fdisplay(report_fd, "RV32I Core - Verification & Benchmark Suite");
-                $fdisplay(report_fd, "Authors: Le Hung, Anh Dat");
+                $fdisplay(report_fd, "RV32I PIPELINE PROCESSOR SIMULATION");
+                $fdisplay(report_fd, "Author: Hung Le, Anh Dat");
+                $fdisplay(report_fd, "Ho Chi Minh University of Technology, Vietnam National University, Ho Chi Minh City");
             end
+        end else if (fn_contains(text, "system test") ||
+                     fn_contains(text, "register test") ||
+                     fn_contains(text, "timer test") ||
+                     fn_contains(text, "switch and LED test") ||
+                     fn_contains(text, "GPIO test") ||
+                     fn_contains(text, "seven-segment display test")) begin
+            // Suppress legacy test banners from prebuilt binaries
         end else begin
             $display("%s", text);
             if (report_fd != 0) $fdisplay(report_fd, "%s", text);
@@ -407,6 +418,7 @@ module tb_top;
 
     initial begin
         print_line         = "";
+        banner_replaced    = 1'b0;
         console_pass_lines = 0;
         console_fail_lines = 0;
     end

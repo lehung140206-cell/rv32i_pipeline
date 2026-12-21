@@ -23,7 +23,7 @@ int main(void) {
     uint32_t bit, value, pattern = 1u;
 
     ee_printf("\n\nRV32I Core - Verification & Benchmark Suite\n");
-    ee_printf("Milestone 3 switch and LED test\n");
+    ee_printf("RV32I Core switch and LED test\n");
     section(1u, "Switches");
     for (bit = 0u; bit < 10u; ++bit) set_and_check(1u << bit);
     finish_row("Each SW bit follows its own switch");

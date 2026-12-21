@@ -35,7 +35,7 @@ INC     := +incdir+tb
 SRCS    := $(RTL) $(TB)
 
 ISA_HEX := $(sort $(wildcard $(ROOT)/sw/tests/isa_test/*.hex))
-C_HEX   := $(sort $(wildcard $(ROOT)/sw/tests/c_tests/*/build/*.hex))
+C_HEX   := $(sort $(filter-out %_4b.hex,$(wildcard $(ROOT)/sw/tests/c_tests/*/build/*.hex)))
 
 DEFS := +define+PROGRAMFILE=\"$(PROG)\" \
         +define+IMEM_ADDR_WIDTH=$(IMEM_W) \

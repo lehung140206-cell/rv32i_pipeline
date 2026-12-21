@@ -45,7 +45,7 @@ int main(void) {
     uint32_t errors = 0u, seed = 0x4f6cdd1du, late = 0u;
 
     ee_printf("\n\nRV32I Core - Verification & Benchmark Suite\n");
-    ee_printf("Milestone 3 seven-segment display test\n");
+    ee_printf("RV32I Core seven-segment display test\n");
 
     section(1u, "Segments");
     for (uint32_t digit = 0u; digit < 8u; ++digit) segment_row(digit);
